@@ -5,8 +5,9 @@ Wyświetla informacje o wszystkich pierwiastkach.
 
 import csv, sys, re
 
-with open('periodictable.csv', encoding='latin-1', newline='') as elementsFile:
+with open('periodictable.csv', encoding='utf-8') as elementsFile:   # zmień na utf-8 !!!
     elementsCsvReader = csv.reader(elementsFile, delimiter=',', quotechar='"')
+    next(elementsCsvReader, None)   # ← to pomija pierwszy wiersz (nagłówek)
     elements = list(elementsCsvReader)
 
 # Lista kolumn
@@ -56,6 +57,13 @@ for line in elements:
 print('Układ okresowy pierwiastków')
 print('Autor: Al Sweigart')
 print()
+
+
+print("Wczytano wierszy po pominięciu uszkodzonych:", len(ELEMENTS))
+if '1' in ELEMENTS:
+    print("Znaleziono wodór:", ELEMENTS['1']['Pierwiastek'])
+else:
+    print("Wodór nie został wczytany – plik jest zły!")
 
 # Główna pętla programu
 while True:
